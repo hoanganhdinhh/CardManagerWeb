@@ -1,0 +1,48 @@
+-- 1. Bảng lưu thông tin thẻ tín dụng
+CREATE TABLE credit_cards (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  bank_name TEXT NOT NULL,
+  card_name TEXT NOT NULL,
+  last_4_digits VARCHAR(4) NOT NULL,
+  credit_limit NUMERIC NOT NULL,
+  current_debt NUMERIC DEFAULT 0 NOT NULL,
+  statement_day INT CHECK (statement_day BETWEEN 1 AND 31) NOT NULL,
+  due_day INT CHECK (due_day BETWEEN 1 AND 31) NOT NULL,
+  telegram_chat_id TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 2. Bảng lưu lịch sử quẹt thẻ & thanh toán
+CREATE TABLE transactions (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  card_id UUID REFERENCES credit_cards(id) ON DELETE CASCADE NOT NULL,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  amount NUMERIC NOT NULL,
+  category TEXT NOT NULL,
+  type TEXT CHECK (type IN ('EXPENSE', 'PAYMENT')) NOT NULL,
+  note TEXT,
+  transaction_date DATE DEFAULT CURRENT_DATE NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 3. Bảng log chống gửi trùng tin nhắn nhắc nợ
+CREATE TABLE reminder_logs (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  card_id UUID REFERENCES credit_cards(id) ON DELETE CASCADE NOT NULL,
+  billing_cycle VARCHAR(7) NOT NULL, -- VD: '2026-11'
+  reminder_type VARCHAR(10) NOT NULL, -- VD: 'T-3', 'T-1'
+  sent_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(card_id, billing_cycle, reminder_type)
+);
+
+-- Bật bảo mật Row Level Security (RLS)
+ALTER TABLE credit_cards ENABLE ROW LEVEL SECURITY;
+ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
+
+-- Policy: User chỉ được thao tác trên dữ liệu của chính mình
+CREATE POLICY "Users manage own cards" ON credit_cards
+  FOR ALL USING (auth.uid() = user_id);
+
+CREATE POLICY "Users manage own transactions" ON transactions
+  FOR ALL USING (auth.uid() = user_id);

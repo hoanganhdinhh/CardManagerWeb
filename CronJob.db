@@ -1,0 +1,13 @@
+SELECT cron.schedule(
+  'daily-credit-card-reminder',
+  '0 2 * * *', -- 2:00 UTC tương đương 9:00 sáng giờ Việt Nam
+  $$
+  SELECT net.http_post(
+    url:='https://supabase.co',
+    headers:='{"Authorization": "Bearer YOUR_ANON_KEY"}'::jsonb
+  );
+  $$
+);
+
+Cài lịch chạy tự động (Cron Job):
+Vào Supabase Dashboard -> Database -> Extensions -> bật pg_cron và pg_net. Sau đó chạy lệnh SQL sau để hẹn giờ 9h sáng hàng ngày tự gọi vào Edge Function trên
