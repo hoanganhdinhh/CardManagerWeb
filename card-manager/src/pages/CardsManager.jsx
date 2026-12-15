@@ -6,7 +6,7 @@ export default function CardsManager() {
   const [cards, setCards] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Lấy danh sách thẻ của user đang đăng nhập
+  // Function to fetch cards from Supabase
   const fetchCards = async () => {
     setLoading(true);
     const { data, error } = await supabase
@@ -22,7 +22,7 @@ export default function CardsManager() {
     fetchCards();
   }, []);
 
-  // Hàm thêm thẻ mới
+  // Function to handle adding a new card
   const handleAddCard = async (newCard) => {
     const { data: { user } } = await supabase.auth.getUser();
     
@@ -33,14 +33,14 @@ export default function CardsManager() {
       },
     ]);
 
-    if (!error) fetchCards(); // Reload lại danh sách
+    if (!error) fetchCards(); // Reload the cards after adding a new one
   };
 
   return (
     <div className="p-6 max-w-5xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Danh sách thẻ tín dụng</h1>
+      <h1 className="text-2xl font-bold mb-6">List of Credit Cards</h1>
       {loading ? (
-        <p>Đang tải dữ liệu...</p>
+        <p>Loading...</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {cards.map((card) => (

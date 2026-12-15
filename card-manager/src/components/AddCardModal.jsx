@@ -17,7 +17,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (last4Digits.length !== 4 || isNaN(last4Digits)) {
-      alert('Vui lòng nhập đúng 4 chữ số cuối của thẻ!');
+      alert('Please enter the correct last 4 digits of the card!');
       return;
     }
 
@@ -40,7 +40,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
     setLoading(false);
 
     if (error) {
-      alert('Lỗi khi thêm thẻ: ' + error.message);
+      alert('Error adding card: ' + error.message);
     } else {
       // Reset form và đóng modal
       setCardName('');
@@ -58,7 +58,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
         <div className="flex justify-between items-center p-5 border-b border-slate-100">
           <div className="flex items-center gap-2 text-slate-800">
             <CreditCard className="text-blue-600" size={22} />
-            <h3 className="font-bold text-lg">Thêm thẻ tín dụng mới</h3>
+            <h3 className="font-bold text-lg">Add New Card</h3>
           </div>
           <button
             onClick={onClose}
@@ -73,7 +73,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                Ngân hàng phát hành
+                Bank Name
               </label>
               <select
                 value={bankName}
@@ -93,7 +93,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                Tên loại thẻ
+                Card Type Name
               </label>
               <input
                 type="text"
@@ -109,7 +109,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                4 số cuối thẻ (Bảo mật)
+                Last 4 Digits (Security)
               </label>
               <input
                 type="text"
@@ -124,7 +124,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                Hạn mức tín dụng (VNĐ)
+                Credit Limit (VNĐ)
               </label>
               <input
                 type="number"
@@ -142,7 +142,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                Ngày chốt sao kê (1-31)
+                Statement Day (1-31)
               </label>
               <input
                 type="number"
@@ -157,7 +157,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
 
             <div>
               <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
-                Ngày hạn thanh toán (1-31)
+                Due Day (1-31)
               </label>
               <input
                 type="number"
@@ -174,7 +174,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
           {/* Cài đặt nhắc nợ Telegram */}
           <div className="bg-blue-50 p-3.5 rounded-xl border border-blue-100">
             <label className="flex items-center gap-1.5 text-xs font-bold text-blue-800 uppercase mb-1">
-              <Bell size={14} /> Telegram Chat ID (Nhận nhắc nợ tự động)
+              <Bell size={14} /> Telegram Chat ID (Receive automatic payment reminders)
             </label>
             <input
               type="text"
@@ -184,7 +184,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
               className="w-full p-2 bg-white border border-blue-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
             />
             <p className="text-[11px] text-blue-600 mt-1">
-              Hệ thống sẽ tự động nhắn tin qua Telegram Bot trước hạn thanh toán 3 ngày và 1 ngày.
+              System will automatically send messages via Telegram Bot before the payment due date: 3 days and 1 day.
             </p>
           </div>
 
@@ -202,7 +202,7 @@ export default function AddCardModal({ isOpen, onClose, onSuccess }) {
               disabled={loading}
               className="px-5 py-2 text-sm font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
             >
-              {loading ? 'Đang lưu...' : 'Thêm thẻ ngay'}
+              {loading ? 'Saving...' : 'Add Card'}
             </button>
           </div>
         </form>

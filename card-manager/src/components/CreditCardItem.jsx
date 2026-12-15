@@ -21,16 +21,16 @@ export default function CreditCardItem({ card }) {
         </span>
       </div>
 
-      {/* Số dư nợ & Hạn mức */}
+      {/* Information about the card */}
       <div className="mb-4">
-        <p className="text-xs text-slate-400">Dư nợ hiện tại</p>
+        <p className="text-xs text-slate-400">Current Debt</p>
         <p className="text-2xl font-bold text-rose-400">
           {card.current_debt.toLocaleString('vi-VN')} đ
         </p>
         <p className="text-xs text-slate-400 mt-1">
-          Hạn mức: {card.credit_limit.toLocaleString('vi-VN')} đ ({utilization}%)
+          Credit Limit: {card.credit_limit.toLocaleString('vi-VN')} đ ({utilization}%)
         </p>
-        {/* Thanh tiến trình */}
+        {/* Progress bar */}
         <div className="w-full bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
           <div
             className={`h-full ${utilization > 70 ? 'bg-rose-500' : 'bg-emerald-400'}`}
@@ -39,15 +39,15 @@ export default function CreditCardItem({ card }) {
         </div>
       </div>
 
-      {/* Trạng thái nhắc nợ */}
+      {/* Status message */}
       <div className={`flex items-center gap-2 text-sm p-2.5 rounded-lg ${
         isUrgent ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'
       }`}>
         {isUrgent ? <AlertCircle size={18} /> : <CheckCircle2 size={18} className="text-emerald-400" />}
         <span>
           {card.current_debt === 0
-            ? 'Đã thanh toán hết dư nợ'
-            : `Còn ${daysLeft} ngày đến hạn thanh toán (Ngày ${card.due_day})`}
+            ? 'No debt, you are good to go!'
+            : `There are ${daysLeft} days left until the due date (Date: ${card.due_day})`}
         </span>
       </div>
     </div>

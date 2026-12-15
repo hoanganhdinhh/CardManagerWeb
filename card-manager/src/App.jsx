@@ -52,14 +52,14 @@ export default function App() {
           </button>
         </div> */}
         <div className="flex flex-wrap justify-between items-center gap-4 bg-white p-4 rounded-2xl shadow-sm">
-          <h1 className="text-xl font-bold text-slate-800">💳 Credit Card & Debt Manager</h1>
+          <h1 className="text-xl font-bold text-slate-800">Credit Card & Debt Manager</h1>
           
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsModalOpen(true)}
               className="flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
             >
-              <Plus size={18} /> Thêm thẻ mới
+              <Plus size={18} /> Add New Card
             </button>
 
             <button

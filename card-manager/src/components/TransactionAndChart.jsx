@@ -43,7 +43,7 @@ export function AddTransactionForm({ cards, onSuccess }) {
           className="p-2.5 border rounded-lg"
           required
         >
-          <option value="">-- Chọn thẻ tín dụng --</option>
+          <option value="">-- Choose a credit card --</option>
           {cards.map((c) => (
             <option key={c.id} value={c.id}>
               {c.bank_name} (•••• {c.last_4_digits})
@@ -56,13 +56,13 @@ export function AddTransactionForm({ cards, onSuccess }) {
           onChange={(e) => setType(e.target.value)}
           className="p-2.5 border rounded-lg font-medium"
         >
-          <option value="EXPENSE">💸 Quẹt thẻ chi tiêu (-)</option>
-          <option value="PAYMENT">💰 Thanh toán dư nợ (+)</option>
+          <option value="EXPENSE">💸 Expense (-)</option>
+          <option value="PAYMENT">💰 Payment (+)</option>
         </select>
 
         <input
           type="number"
-          placeholder="Số tiền (VNĐ)"
+          placeholder="Amount (VNĐ)"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           className="p-2.5 border rounded-lg"
@@ -75,10 +75,10 @@ export function AddTransactionForm({ cards, onSuccess }) {
             onChange={(e) => setCategory(e.target.value)}
             className="p-2.5 border rounded-lg"
           >
-            <option value="Ăn uống">Ăn uống</option>
-            <option value="Mua sắm">Mua sắm</option>
-            <option value="Di chuyển">Di chuyển</option>
-            <option value="Hóa đơn & Dịch vụ">Hóa đơn & Dịch vụ</option>
+            <option value="Ăn uống">Dining</option>
+            <option value="Mua sắm">Shopping</option>
+            <option value="Di chuyển">Transportation</option>
+            <option value="Hóa đơn & Dịch vụ">Bills & Services</option>
           </select>
         )}
       </div>
@@ -104,7 +104,7 @@ export function SpendingChart({ transactions }) {
 
   return (
     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-      <h3 className="font-bold text-lg mb-4">Phân bổ chi tiêu theo danh mục</h3>
+      <h3 className="font-bold text-lg mb-4">Spending by Category</h3>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData}>

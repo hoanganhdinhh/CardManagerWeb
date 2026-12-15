@@ -36,13 +36,13 @@ export default function Auth() {
       const isEmailRateLimit = error.message.toLowerCase().includes('rate limit');
       setErrorMessage(
         isEmailRateLimit
-          ? 'Email xác nhận đang bị giới hạn. Vui lòng chờ 60 giây rồi thử lại, hoặc tắt Email Confirm trong Supabase khi phát triển.'
+          ? 'You have reached the email rate limit. Please wait a minute before trying again.'
           : error.message,
       );
       if (isEmailRateLimit) setRetrySeconds(60);
     } else if (!isLogin) {
       setSuccessMessage(
-        'Đăng ký thành công. Nếu Email Confirm đang bật, hãy kiểm tra email trước khi đăng nhập.',
+        'Registration successful. If Email Confirm is enabled, please check your email before logging in.',
       );
     }
 
@@ -53,7 +53,7 @@ export default function Auth() {
     <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
       <form onSubmit={handleAuth} className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
         <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">
-          {isLogin ? 'Đăng nhập Hệ thống' : 'Tạo tài khoản mới'}
+          {isLogin ? 'Sign in to the system' : 'Create a new account'}
         </h2>
 
         <div className="mb-4">
@@ -68,7 +68,7 @@ export default function Auth() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-sm font-medium text-slate-600 mb-1">Mật khẩu</label>
+          <label className="block text-sm font-medium text-slate-600 mb-1">Password</label>
           <input
             type="password"
             required
@@ -83,12 +83,12 @@ export default function Auth() {
           className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition"
         >
           {loading
-            ? 'Đang xử lý...'
+            ? 'Processing...'
             : !isLogin && retrySeconds > 0
-              ? `Thử lại sau ${retrySeconds}s`
+              ? `Try again in ${retrySeconds}s`
               : isLogin
-                ? 'Đăng nhập'
-                : 'Đăng ký'}
+                ? 'Sign in'
+                : 'Sign up'}
         </button>
 
         {errorMessage && (
@@ -103,7 +103,7 @@ export default function Auth() {
         )}
 
         <p className="text-sm text-center text-slate-500 mt-4">
-          {isLogin ? 'Chưa có tài khoản?' : 'Đã có tài khoản?'}{' '}
+          {isLogin ? 'Don\'t have an account?' : 'Already have an account?'}{' '}
           <button
             type="button"
             onClick={() => {
@@ -113,7 +113,7 @@ export default function Auth() {
             }}
             className="text-blue-600 font-semibold hover:underline"
           >
-            {isLogin ? 'Đăng ký ngay' : 'Đăng nhập'}
+            {isLogin ? 'Sign up now' : 'Sign in'}
           </button>
         </p>
       </form>
